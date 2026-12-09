@@ -237,7 +237,8 @@ items.forEach(i=>{const t=i.body.join(' ');i.words=t.split(/\s+/).filter(Boolean
 const originalOrder=new Map(items.map((i,n)=>[i,n]));
 items.sort((a,b)=>Number(!!b.added)-Number(!!a.added)||(a.added?originalOrder.get(b)-originalOrder.get(a):originalOrder.get(a)-originalOrder.get(b)));
 const latestTitles=items.filter(i=>i.added).map(i=>i.title.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
-$('#mq').innerHTML=(latestTitles.length?latestTitles:['নতুন লেখা শিগগিরই যুক্ত হবে'].map(t=>t).join('<em>✦</em>')+'<em>✦</em>').repeat(4);
+const tickerText=(latestTitles.length?latestTitles:['নতুন লেখা শিগগিরই যুক্ত হবে']).join('<em>✦</em>');
+$('#mq').innerHTML=(tickerText+'<em>✦</em>').repeat(4);
 $('#f2').innerHTML=[['ভাষা','বাংলা ও English'],['লেখার ধরন','কবিতা · গল্প · উপন্যাস'],['চলমান পাণ্ডুলিপি','অচেনা কেউ · ৭৩ পৃষ্ঠা'],['এই সংগ্রহে',bn(items.length)+'টি লেখা']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
 const all=items.map(i=>i.body.join(' ')+i.title).join(' ');const mw=['স্মৃতি','অপেক্ষা','চিঠি','জানালা','বৃষ্টি','আকাশ','ভালোবাসা','শহর','মেঘ','নীরব'].map(w=>[w,(all.match(new RegExp(w,'g'))||[]).length]).sort((a,b)=>b[1]-a[1]),mx=mw[0][1]||1;
 $('#mb').innerHTML=mw.map(w=>`<div class="mb"><span>${w[0]}</span><i data-w="${w[1]/mx*100}"></i><b>${bn(w[1])}</b></div>`).join('');
