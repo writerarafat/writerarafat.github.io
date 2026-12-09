@@ -180,6 +180,27 @@ html,.intro{overflow-x:clip}
 /* Keep the author's full name on one line */
 #h1{white-space:nowrap}
 @media(max-width:820px){.who h1#h1{font-size:clamp(34px,9vw,64px);letter-spacing:-.04em}}
+
+/* Reader-friendly two-column literary card layout */
+#wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#wl .work,#wl .work.flip{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:14px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 14px 34px rgba(0,0,0,.2);transition:transform .22s,border-color .22s,background .22s}
+#wl .work:hover{transform:translateY(-4px);border-color:rgba(255,183,120,.45);background:rgba(255,255,255,.065)}
+#wl .work .cover{order:0;width:100%;max-width:none;aspect-ratio:4/5;height:auto;margin:0 0 14px;border-radius:13px;box-shadow:0 12px 28px rgba(0,0,0,.3);flex:none}
+#wl .work .cover .ct{padding:18px 12px}
+#wl .work .cover .ct h4{font-size:clamp(19px,3vw,29px);line-height:1.35}
+#wl .work .cover .ct .ln{width:38px;margin:12px 0 9px}
+#wl .work .cover .ct .pn{font-size:13px}
+#wl .work .cover .au{top:12px;font-size:11px;letter-spacing:.08em}
+#wl .work>div:not(.cover){display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+#wl .work .meta{gap:5px;margin:0 0 8px}
+#wl .work .meta span{font-size:11px;padding:2px 8px}
+#wl .work h3{font-size:clamp(18px,2.5vw,25px);line-height:1.45;margin:0 0 5px;overflow-wrap:anywhere}
+#wl .work .sum{font-size:13px;line-height:1.65;margin:4px 0 8px}
+#wl .work blockquote{font-size:13px;line-height:1.7;margin:8px 0 12px;padding:2px 0 2px 10px;max-height:5.1em;overflow:hidden}
+#wl .work .btn{font-size:13px;padding:8px 14px;margin-top:auto}
+#wl .work[hidden]{display:none}
+@media(max-width:520px){#wl{gap:11px}#wl .work,#wl .work.flip{padding:9px;border-radius:15px}#wl .work .cover{margin-bottom:10px;border-radius:10px;aspect-ratio:3/4}#wl .work .cover .ct{padding:12px 7px}#wl .work .cover .ct h4{font-size:clamp(16px,4.4vw,21px)}#wl .work .cover .ct .pn{font-size:11px}#wl .work .cover .au{top:8px;font-size:9px}#wl .work .meta span{font-size:10px;padding:1px 6px}#wl .work h3{font-size:clamp(16px,4vw,19px)}#wl .work .sum{font-size:12px;line-height:1.55}#wl .work blockquote{font-size:12px;line-height:1.6;max-height:4.8em}#wl .work .btn{font-size:12px;padding:7px 11px}}
+
 </style>
 </head>
 <body>
@@ -248,7 +269,7 @@ function cover(i,n){
  const wy=[270+R()*40,315+R()*35],waves=wy.map((y,k)=>`<path d="M0 ${y}Q${60+R()*40} ${y-34} 150 ${y}T300 ${y}V400H0Z" fill="hsl(${h2} 60% ${12+k*6}%)" opacity="${.38+k*.2}"/>`).join('');
  const tf=`translate(150 175) rotate(${(R()-.5)*16}) scale(${.85+R()*.35}) translate(-150 -150)`;
  return `<div class="cover" data-k="${i.k}" tabindex="0" role="button" aria-label="${i.title} পড়ুন"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${n}" x1="${a1}" y1="0" x2="${1-a1}" y2="1"><stop offset="0" stop-color="hsl(${h1} 68% ${L[0]}%)"/><stop offset="1" stop-color="hsl(${h2} 72% ${L[1]}%)"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${n})"/>${blobs}${stars}<g opacity=".55" transform="${tf}">${m}</g>${waves}</svg><span class="au">${i.cat}${i.wip?' · চলমান':''}</span><div class="ct"><h4>${i.title}</h4><i class="ln"></i><span class="pn">${i.author||'আরাফাত হোসেন'}</span></div></div>`}
-$('#wl').innerHTML=items.map((i,n)=>`<article class="work${n%2?' flip':''} rv" data-cat="${i.cat}" id="w-${i.k}">${cover(i,n)}<div><div class="meta"><span>${i.cat}${i.wip?' · চলমান':''}</span>${i.added?'<span>নতুন যুক্ত</span>':''}<span>${bn(i.words)} শব্দ</span><span>≈ ${bn(i.min)} মিনিট</span></div><h3>${i.title}</h3>${i.sum?`<p class="sum">${i.sum}</p>`:''}<blockquote>${i.ex.replace(/</g,'&lt;')}</blockquote><button class="btn" data-open="${i.k}">পড়ুন ↗</button></div></article>`).join('');
+$('#wl').innerHTML=items.map((i,n)=>`<article class="work card-work rv" data-cat="${i.cat}" id="w-${i.k}">${cover(i,n)}<div><div class="meta"><span>${i.cat}${i.wip?' · চলমান':''}</span>${i.added?'<span>নতুন যুক্ত</span>':''}<span>${bn(i.words)} শব্দ</span><span>≈ ${bn(i.min)} মিনিট</span></div><h3>${i.title}</h3>${i.sum?`<p class="sum">${i.sum}</p>`:''}<blockquote>${i.ex.replace(/</g,'&lt;')}</blockquote><button class="btn" data-open="${i.k}">পড়ুন ↗</button></div></article>`).join('');
 const cats=['সব','কবিতা','ছোটগল্প','উপন্যাস','English'];
 $('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==='সব'}">${c}${c==='সব'?'':' '+bn(cnt(c))}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.textContent.split(' ')[0];[...$('#chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.work').forEach(w=>w.hidden=!(c==='সব'||w.dataset.cat===c))};
