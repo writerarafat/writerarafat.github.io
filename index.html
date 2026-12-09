@@ -47,8 +47,8 @@ h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);an
 .badge{position:absolute;background:rgba(20,16,40,.8);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14px;animation:float 6s ease-in-out infinite}
 .badge.b1{left:-8%;top:16%}.badge.b2{right:-6%;bottom:14%;animation-delay:-3s}.badge b{display:block;font-family:var(--serif);font-size:22px;font-weight:400}
 .hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:var(--mute);font-size:13px}
-.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--glass)}
-.marq div{display:inline-block;will-change:transform;animation:mq 38s linear infinite;font-family:var(--serif);font-size:26px;color:var(--mute)}.marq em{color:var(--b);font-style:normal;margin:0 22px}
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:8px 0;background:var(--glass)}
+.marq div{display:inline-block;will-change:transform;animation:mq 38s linear infinite;font-family:var(--serif);font-size:19px;line-height:1.35;color:var(--mute)}.marq em{color:var(--b);font-style:normal;margin:0 22px}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:64px 0 20px}
@@ -233,8 +233,11 @@ const SO=[['f','Facebook','https://www.facebook.com/share/1DMo7C3YYa/'],['w','Wh
 const soc=SO.map(s=>`<a href="${s[2]}" ${s[2][0]==='h'?'target="_blank" rel="noopener"':''} aria-label="${s[1]}" title="${s[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[s[0]]}</svg></a>`).join('');$('#soc').innerHTML=soc;$('#soc2').innerHTML=soc+'<div style="width:100%;color:var(--mute);margin-top:10px">arafathossain4411@gmail.com<br>+880 1405-707911</div>';
 $('#yr').textContent=new Date().getFullYear();
 {const seg=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t)].map(x=>x.segment):[t];const ws='আরাফাত হোসেন'.split(' '),tot=ws.reduce((a,w)=>a+seg(w).length,0);let ci=0;$('#h1').innerHTML=ws.map((w,wi)=>seg(w).map(c=>{const t=tot>1?ci/(tot-1):0,h=(262+123*t)%360;return `<span style="--i:${ci++};color:hsl(${h} 100% 74%)">${c}</span>`}).join('')).join('<br>')}
-$('#mq').innerHTML=('কবিতা<em>✦</em>ছোটগল্প<em>✦</em>উপন্যাস<em>✦</em>প্রেম<em>✦</em>স্মৃতি<em>✦</em>অপেক্ষা<em>✦</em>Poetry<em>✦</em>Prose<em>✦</em>বাক্যের জাদুকর<em>✦</em>').repeat(4);
 items.forEach(i=>{const t=i.body.join(' ');i.words=t.split(/\s+/).filter(Boolean).length;i.min=Math.max(1,Math.round(i.words/180));i.ex=i.verse?i.body[0]:i.body.filter(x=>!/^অধ্যায়/.test(x)).join(' ').slice(0,280).replace(/\s\S*$/,'')+'…'});
+const originalOrder=new Map(items.map((i,n)=>[i,n]));
+items.sort((a,b)=>Number(!!b.added)-Number(!!a.added)||(a.added?originalOrder.get(b)-originalOrder.get(a):originalOrder.get(a)-originalOrder.get(b)));
+const latestTitles=items.filter(i=>i.added).map(i=>i.title.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+$('#mq').innerHTML=(latestTitles.length?latestTitles:['নতুন লেখা শিগগিরই যুক্ত হবে'].map(t=>t).join('<em>✦</em>')+'<em>✦</em>').repeat(4);
 $('#f2').innerHTML=[['ভাষা','বাংলা ও English'],['লেখার ধরন','কবিতা · গল্প · উপন্যাস'],['চলমান পাণ্ডুলিপি','অচেনা কেউ · ৭৩ পৃষ্ঠা'],['এই সংগ্রহে',bn(items.length)+'টি লেখা']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
 const all=items.map(i=>i.body.join(' ')+i.title).join(' ');const mw=['স্মৃতি','অপেক্ষা','চিঠি','জানালা','বৃষ্টি','আকাশ','ভালোবাসা','শহর','মেঘ','নীরব'].map(w=>[w,(all.match(new RegExp(w,'g'))||[]).length]).sort((a,b)=>b[1]-a[1]),mx=mw[0][1]||1;
 $('#mb').innerHTML=mw.map(w=>`<div class="mb"><span>${w[0]}</span><i data-w="${w[1]/mx*100}"></i><b>${bn(w[1])}</b></div>`).join('');
