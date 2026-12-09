@@ -177,6 +177,9 @@ html,.intro{overflow-x:clip}
 .top-contact a:hover{color:var(--c)}
 .sec{padding:38px 0 20px}
 @media(max-width:820px){.ig{grid-template-columns:1fr;gap:16px;text-align:center}.stack{width:min(42vw,165px);justify-self:center}.intro{padding:54px 0 20px}.intro h1{font-size:clamp(38px,10vw,54px)}.soc{justify-content:center}.top-contact{justify-content:center}}
+/* Keep the author's full name on one line */
+#h1{white-space:nowrap}
+@media(max-width:820px){.who h1#h1{font-size:clamp(34px,9vw,64px);letter-spacing:-.04em}}
 </style>
 </head>
 <body>
@@ -222,7 +225,7 @@ const IC={f:'<path fill="currentColor" d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v
 const SO=[['f','Facebook','https://www.facebook.com/share/1DMo7C3YYa/'],['w','WhatsApp','https://wa.me/8801405707911'],['i','Instagram','https://www.instagram.com/writer_arafat?vrfl=OHdiYm9qZ3R3M3R6'],['t','TikTok','https://www.tiktok.com/@writer_arafat_07?_r=1&_t=ZS-9AdMx9ov0PC'],['m','ইমেইল','mailto:arafathossain4411@gmail.com'],['p','ফোন','tel:+8801405707911']];
 const soc=SO.map(s=>`<a href="${s[2]}" ${s[2][0]==='h'?'target="_blank" rel="noopener"':''} aria-label="${s[1]}" title="${s[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[s[0]]}</svg></a>`).join('');$('#soc').innerHTML=soc;$('#soc2').innerHTML=soc+'<div style="width:100%;color:var(--mute);margin-top:10px">arafathossain4411@gmail.com<br>+880 1405-707911</div>';
 $('#yr').textContent=new Date().getFullYear();
-{const seg=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t)].map(x=>x.segment):[t];const ws='আরাফাত হোসেন'.split(' '),tot=ws.reduce((a,w)=>a+seg(w).length,0);let ci=0;$('#h1').innerHTML=ws.map((w,wi)=>seg(w).map(c=>{const t=tot>1?ci/(tot-1):0,h=(262+123*t)%360;return `<span style="--i:${ci++};color:hsl(${h} 100% 74%)">${c}</span>`}).join('')).join('<br>')}
+{const seg=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t)].map(x=>x.segment):[t];const ws='আরাফাত হোসেন'.split(' '),tot=ws.reduce((a,w)=>a+seg(w).length,0);let ci=0;$('#h1').innerHTML=ws.map((w,wi)=>seg(w).map(c=>{const t=tot>1?ci/(tot-1):0,h=(262+123*t)%360;return `<span style="--i:${ci++};color:hsl(${h} 100% 74%)">${c}</span>`}).join('')).join(' ')}
 items.forEach(i=>{const t=i.body.join(' ');i.words=t.split(/\s+/).filter(Boolean).length;i.min=Math.max(1,Math.round(i.words/180));i.ex=i.verse?i.body[0]:i.body.filter(x=>!/^অধ্যায়/.test(x)).join(' ').slice(0,280).replace(/\s\S*$/,'')+'…'});
 const originalOrder=new Map(items.map((i,n)=>[i,n]));
 items.sort((a,b)=>Number(!!b.added)-Number(!!a.added)||(a.added?originalOrder.get(b)-originalOrder.get(a):originalOrder.get(a)-originalOrder.get(b)));
