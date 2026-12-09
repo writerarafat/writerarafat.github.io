@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171612">
+<title>ডিজাইন ডেমো | আরাফাত হোসেন</title>
+<meta name="description" content="আরাফাত হোসেনের সাহিত্যিক ওয়েবসাইটের নতুন Editorial design concept।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2eee5;--paper2:#e8e1d4;--ink:#24221d;--muted:#777166;--line:#cfc7b8;--gold:#a77d3d;--dark:#171612;--serif:"Tiro Bangla",serif;--sans:"Hind Siliguri",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.topline{background:var(--dark);color:#e8dfce;text-align:center;font:11px "DM Sans",sans-serif;letter-spacing:3px;padding:9px}
+header{border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:24px var(--serif);letter-spacing:.2px}.brand small{display:block;font:10px "DM Sans",sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+nav{display:flex;gap:28px;font-size:14px;color:#514d44}nav a:hover{color:var(--gold)}
+.ticker{display:flex;align-items:center;gap:18px;background:#e7dfd1;border-bottom:1px solid var(--line);overflow:hidden;padding:10px 0}
+.ticker b{flex:none;background:var(--dark);color:#f4eee3;padding:4px 12px;margin-left:max(24px,calc((100vw - 1160px)/2));font:10px "DM Sans";letter-spacing:2px}
+.track{display:flex;gap:36px;white-space:nowrap;min-width:max-content;animation:scroll 32s linear infinite}.track a{font:15px var(--serif)}.track a:before{content:"✦";color:var(--gold);margin-right:12px}
+@keyframes scroll{to{transform:translateX(-50%)}}.ticker:hover .track{animation-play-state:paused}
+.hero{padding:76px 0 68px;display:grid;grid-template-columns:1.15fr .85fr;gap:7%;align-items:center;border-bottom:1px solid var(--line)}
+.kicker{font:11px "DM Sans";letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font:clamp(56px,8vw,104px)/1.12 var(--serif);font-weight:400;margin:20px 0 10px;letter-spacing:-2px}
+.role{font:italic 21px var(--serif);color:var(--gold);margin:0 0 22px}
+.intro{max-width:560px;color:#5f5a50;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:11px 23px;border:1px solid var(--ink);font-size:14px}.btn.primary{background:var(--dark);color:var(--paper);border-color:var(--dark)}.btn:hover{background:var(--gold);border-color:var(--gold);color:white}
+.portrait{position:relative;max-width:390px;justify-self:end}.portrait:before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold)}.portrait img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(100%);display:block}.portrait figcaption{position:absolute;bottom:0;left:0;background:var(--dark);color:#eee5d5;padding:8px 14px;font-size:12px;letter-spacing:1px}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:30px}.section-head h2{font:42px var(--serif);font-weight:400;margin:0}.section-head span{font:10px "DM Sans";letter-spacing:2px;color:var(--gold)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;background:var(--paper2);padding:36px}.feature .label{font:10px "DM Sans";letter-spacing:2px;color:var(--gold)}.feature h3{font:clamp(30px,4vw,48px)/1.3 var(--serif);font-weight:400;margin:14px 0}.feature p{color:#655f54}.excerpt{font:22px/2 var(--serif);white-space:pre-line;border-left:2px solid var(--gold);padding-left:22px;color:#4e493f}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}.item{padding:22px 0;border-top:1px solid var(--line)}.item small{color:var(--gold);font:10px "DM Sans";letter-spacing:1px}.item h3{font:24px var(--serif);font-weight:400;margin:7px 0}.item p{font-size:14px;color:var(--muted);margin:0}
+.author{background:var(--dark);color:var(--paper);padding:68px 0}.author-grid{display:grid;grid-template-columns:1fr 2fr;gap:8%;align-items:start}.author h2{font:42px var(--serif);font-weight:400;margin:0}.author p{color:#c5bdae;margin:0 0 15px}.author .gold{color:#c8a46a}
+footer{background:#e6dfd2;padding:28px 0;color:#777064;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.nav{height:auto;padding:17px 0;align-items:flex-start}.brand{font-size:20px}nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:12px}.hero{grid-template-columns:1fr;padding:48px 0;gap:38px}.portrait{justify-self:center;width:75%;max-width:300px;grid-row:1}.hero-copy{grid-row:2}h1{font-size:58px}.feature{grid-template-columns:1fr;padding:22px;gap:20px}.list{grid-template-columns:1fr 1fr;gap:0 18px}.section{padding:48px 0}.section-head h2,.author h2{font-size:34px}.author-grid{grid-template-columns:1fr;gap:20px}.excerpt{font-size:19px}.ticker b{margin-left:16px}}
+@media(max-width:420px){nav{max-width:175px}.list{grid-template-columns:1fr}.topline{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="topline">A LITERARY JOURNAL &nbsp;·&nbsp; BANGLA WRITINGS &nbsp;·&nbsp; EST. 2026</div>
+<header><div class="wrap nav"><a class="brand" href="#top">আরাফাত হোসেন<small>THE WRITER'S JOURNAL</small></a><nav><a href="#top">প্রচ্ছদ</a><a href="#writings">লেখালেখি</a><a href="#about">লেখক</a></nav></div></header>
+<div class="ticker"><b>সর্বশেষ প্রকাশ</b><div class="track"><a href="#featured">স্বাধীনতার ভুল সংজ্ঞা</a><a href="#writings">অভিমান</a><a href="#writings">চিন্তামগ্ন বালক</a><a href="#writings">বৃষ্টি</a><a href="#featured">স্বাধীনতার ভুল সংজ্ঞা</a><a href="#writings">অভিমান</a><a href="#writings">চিন্তামগ্ন বালক</a><a href="#writings">বৃষ্টি</a></div></div>
+<main id="top" class="wrap">
+<section class="hero"><div class="hero-copy"><div class="kicker">কবিতা · কথাসাহিত্য · ব্যক্তিগত নথি</div><h1>শব্দের<br>নিজস্ব ঠিকানা</h1><p class="role">আরাফাত হোসেন · কবি ও কথাসাহিত্যিক</p><p class="intro">কিছু অনুভূতি উচ্চারণে ছোট হয়ে যায়। তাদের জন্যই শব্দের কাছে আশ্রয় নেওয়া। এই পৃষ্ঠায় জমা থাকে দেখা পৃথিবী, না-বলা কথা এবং মনের ভেতর জন্ম নেওয়া সাহিত্য।</p><div class="actions"><a class="btn primary" href="#writings">লেখা পড়ুন ↗</a><a class="btn" href="#about">লেখক পরিচিতি</a></div></div><figure class="portrait"><img src="assets/author-portrait-v2.webp" alt="লেখক আরাফাত হোসেন"><figcaption>THE AUTHOR · ARAFAT HOSSAIN</figcaption></figure></section>
+<section id="featured" class="section"><div class="section-head"><h2>প্রচ্ছদ রচনা</h2><span>FEATURED WRITING / 01</span></div><div class="feature"><div><div class="label">কবিতা · ২৯ নভেম্বর ২০২৬</div><h3>স্বাধীনতার ভুল সংজ্ঞা</h3><p>স্বাধীনতা, শালীনতা ও আত্মমর্যাদার প্রশ্নে সময়ের কাছে রাখা কয়েকটি পঙ্‌ক্তি।</p><a class="btn primary" href="#writings">সম্পূর্ণ লেখা পড়ুন ↗</a></div><div class="excerpt">লজ্জা আজ নির্বাসিত,
+শালীনতা অপরাধী;
+বেহায়াপনার নাম হয়েছে
+আধুনিকতার দাবি।</div></div></section>
+<section id="writings" class="section"><div class="section-head"><h2>লেখার খাতা</h2><span>SELECTED WORKS / 2026</span></div><div class="list">
+<article class="item"><small>কবিতা · ২০২৬</small><h3>অভিমান</h3><p>কিছু না-বলা কথার দীর্ঘ প্রতিধ্বনি।</p></article>
+<article class="item"><small>কবিতা · ২০২৬</small><h3>চিন্তামগ্ন বালক</h3><p>খোলা আকাশে হারানো কাউকে খোঁজার গল্প।</p></article>
+<article class="item"><small>কবিতা</small><h3>বৃষ্টি</h3><p>বর্ষার দিন, ঘরের গল্প আর খিচুড়ির সুবাস।</p></article>
+<article class="item"><small>কবিতা · ২০২৬</small><h3>তুমি</h3><p>স্মৃতি ও অনুপস্থিতির ভেতর দিয়ে যাওয়া।</p></article>
+<article class="item"><small>কবিতা · ২০২৬</small><h3>বৃদ্ধি</h3><p>বড় হয়ে ওঠার পথে ছোটবেলার দিকে ফিরে দেখা।</p></article>
+<article class="item"><small>উপন্যাস</small><h3>অচেনা কেউ</h3><p>একটি দীর্ঘ কথাসাহিত্যের শুরু।</p></article>
+</div></section>
+</main>
+<section id="about" class="author"><div class="wrap author-grid"><h2>লেখকের কথা</h2><div><p class="gold">আরাফাত হোসেন · কবি · কথাসাহিত্যিক</p><p>লেখালেখি আমার কাছে নিজের সঙ্গে কথোপকথনের একটি উপায়। প্রেম, স্মৃতি, অপেক্ষা, সমাজ এবং মানুষের মনের গোপন অলিগলি আমার লেখার পরিচিত অনুষঙ্গ।</p><p>এই ওয়েবসাইট তাঁর সাহিত্যকর্মের ব্যক্তিগত সংগ্রহশালা। এখানে কবিতা, গল্প, উপন্যাস ও অন্যান্য লেখা সময়ের সঙ্গে যুক্ত হবে।</p></div></div></section>
+<footer><div class="wrap foot"><span>© ২০২৬ আরাফাত হোসেন · সর্বস্বত্ব সংরক্ষিত</span><span>Built your future</span></div></footer>
+</body></html>
