@@ -1,0 +1,1 @@
+window.GISCUS_CONFIG={repo:"OWNER/REPOSITORY",repoId:"REPLACE_REPO_ID",category:"General",categoryId:"REPLACE_CATEGORY_ID"};
