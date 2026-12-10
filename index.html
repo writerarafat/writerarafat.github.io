@@ -70,7 +70,7 @@ h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);an
 .cover .ct small{font-size:13px;color:#fff;opacity:.8}.cover .ct h4{font-size:clamp(26px,3.4vw,36px);margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .cover .au{position:absolute;top:18px;left:20px;z-index:1;font-size:13px;color:#fff;opacity:.85}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.meta span{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:3px 14px;font-size:14px;color:var(--mute)}.meta span:first-child{color:var(--c);border-color:rgba(255,183,120,.4)}
-.work h3{font-size:clamp(34px,5.4vw,64px)}.work .sum{color:#d4cfee;font-size:18px;max-width:30em;margin:14px 0}
+.work h3{font-size:clamp(34px,5.4vw,64px)}.work .sum{color:#d4cfee;font-size:18px;max-width:30em;margin:14px 0}.work-actions{margin-top:22px}.work-actions .btn{margin:0}
 .work blockquote{margin:20px 0 26px;padding-left:18px;border-left:2px solid var(--b);font-family:var(--serif);font-style:italic;color:var(--mute);font-size:20px;white-space:pre-line}
 .novel-box{margin:80px 0 20px;border-radius:28px;padding:clamp(28px,5vw,60px);background:linear-gradient(120deg,rgba(139,108,255,.25),rgba(255,111,165,.18));border:1px solid var(--line);display:grid;gap:28px}
 .novel-box h2{font-size:clamp(30px,5vw,56px)}.facts{display:flex;flex-wrap:wrap;gap:34px;color:var(--mute);font-size:15px}.facts b{display:block;color:var(--c);font-weight:500}
@@ -299,7 +299,7 @@ footer{background:#191f1a;border-top:1px solid var(--line)}
  <div><h2 class="grad">যোগাযোগ ও অনুসরণ</h2><p class="footer-note">সামাজিক যোগাযোগমাধ্যমের আইকনগুলোর মাধ্যমে যোগাযোগ করতে পারেন।</p><div class="soc" id="soc2"></div></div>
  <p class="copy">© <span id="yr"></span> Arafat Hossain। সব লেখার স্বত্ব লেখকের।</p></div></footer>
 
-<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="bar"><button id="rc">← ফিরে যান</button><span class="sp"></span><button id="fm" aria-label="লেখা ছোট করুন">অ−</button><button id="fp" aria-label="লেখা বড় করুন">অ+</button><div id="rp"></div></div>
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="bar"><button id="rc">← ফিরে যান</button><span class="sp"></span><button id="rs" aria-label="এই লেখাটি শেয়ার করুন">↗ শেয়ার</button><button id="fm" aria-label="লেখা ছোট করুন">অ−</button><button id="fp" aria-label="লেখা বড় করুন">অ+</button><div id="rp"></div></div>
  <article class="page"><small id="rk"></small><h2 id="rt"></h2><div class="mt" id="rm"></div><div class="txt" id="rb"></div><div class="by">— আরাফাত হোসেন</div><div class="nextrow"><button id="rprev"></button><button id="rnext"></button></div></article></div>
 
 <script>
@@ -331,7 +331,7 @@ function cover(i,n){
  const wy=[270+R()*40,315+R()*35],waves=wy.map((y,k)=>`<path d="M0 ${y}Q${60+R()*40} ${y-34} 150 ${y}T300 ${y}V400H0Z" fill="hsl(${h2} 60% ${12+k*6}%)" opacity="${.38+k*.2}"/>`).join('');
  const tf=`translate(150 175) rotate(${(R()-.5)*16}) scale(${.85+R()*.35}) translate(-150 -150)`;
  return `<div class="cover" data-k="${i.k}" tabindex="0" role="button" aria-label="${i.title} পড়ুন"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${n}" x1="${a1}" y1="0" x2="${1-a1}" y2="1"><stop offset="0" stop-color="hsl(${h1} 68% ${L[0]}%)"/><stop offset="1" stop-color="hsl(${h2} 72% ${L[1]}%)"/></linearGradient></defs><rect width="300" height="400" fill="url(#g${n})"/>${blobs}${stars}<g opacity=".55" transform="${tf}">${m}</g>${waves}</svg><span class="au">${i.cat}${i.wip?' · চলমান':''}</span><div class="ct"><h4>${i.title}</h4><i class="ln"></i><span class="pn">${i.author||'আরাফাত হোসেন'}</span></div></div>`}
-$('#wl').innerHTML=items.map((i,n)=>`<article class="work card-work rv" data-cat="${i.cat}" id="w-${i.k}">${cover(i,n)}<div><div class="meta"><span>${i.cat}${i.wip?' · চলমান':''}</span>${i.added?'<span>নতুন যুক্ত</span>':''}<span>${bn(i.words)} শব্দ</span><span>≈ ${bn(i.min)} মিনিট</span></div><h3>${i.title}</h3>${i.sum?`<p class="sum">${i.sum}</p>`:''}<blockquote>${i.ex.replace(/</g,'&lt;')}</blockquote><button class="btn" data-open="${i.k}">পড়ুন ↗</button></div></article>`).join('');
+$('#wl').innerHTML=items.map((i,n)=>`<article class="work card-work rv" data-cat="${i.cat}" id="w-${i.k}">${cover(i,n)}<div><div class="meta"><span>${i.cat}${i.wip?' · চলমান':''}</span>${i.added?'<span>নতুন যুক্ত</span>':''}<span>${bn(i.words)} শব্দ</span><span>≈ ${bn(i.min)} মিনিট</span></div><h3>${i.title}</h3>${i.sum?`<p class="sum">${i.sum}</p>`:''}<blockquote>${i.ex.replace(/</g,'&lt;')}</blockquote><div class="cta work-actions"><button class="btn" data-open="${i.k}">পড়ুন ↗</button><button class="btn ghost" data-share="${i.k}">↗ শেয়ার</button></div></div></article>`).join('');
 const cats=['সব','কবিতা','ছোটগল্প','উপন্যাস','English'];
 $('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==='সব'}">${c}${c==='সব'?'':' '+bn(cnt(c))}</button>`).join('');
 let activeCat='সব';
@@ -351,6 +351,20 @@ function open(k,from){const i=items.findIndex(x=>x.k===k);if(i<0)return;cur=i;if
  $('#reader').classList.add('open');$('#reader').scrollTop=0;document.body.style.overflow='hidden';$('#rc').focus()}
 function close(){$('#reader').classList.remove('open');document.body.style.overflow='';opener&&opener.focus()}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open,b));
+function shareWork(k){
+ const w=items.find(x=>x.k===k);if(!w)return;
+ const url=location.origin+location.pathname+'?read='+encodeURIComponent(k);
+ const data={title:w.title+' — আরাফাত হোসেন',text:'“'+w.title+'” পড়ুন — আরাফাত হোসেনের ওয়েবসাইটে',url};
+ const fallback=()=>{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok};
+ const done=()=>{const b=document.querySelector('[data-share="'+k+'"]')||$('#rs');if(b){const prev=b.textContent;b.textContent='লিংক কপি হয়েছে ✓';setTimeout(()=>b.textContent=prev,2200)}};
+ if(navigator.share){navigator.share(data).then(()=>{}).catch(e=>{if(e.name!=='AbortError'&&navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>{if(fallback())done()});});}
+ else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>{if(fallback())done()});
+ else if(fallback())done();
+}
+document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();shareWork(b.dataset.share)}));
+$('#rs').onclick=()=>shareWork(items[cur]?.k);
+const sharedKey=new URLSearchParams(location.search).get('read');
+if(sharedKey&&items.some(x=>x.k===sharedKey))open(sharedKey);
 $('#rc').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#reader').classList.contains('open'))close()});
 let rk=0;$('#reader').onscroll=e=>{if(rk)return;const r=e.target;rk=requestAnimationFrame(()=>{rk=0;$('#rp').style.width=r.scrollTop/(r.scrollHeight-r.clientHeight)*100+'%'})};
 let fs=24;const sf=d=>{fs=Math.min(30,Math.max(16,fs+d));$('#reader').style.setProperty('--fs',fs+'px')};$('#fp').onclick=()=>sf(2);$('#fm').onclick=()=>sf(-2);
