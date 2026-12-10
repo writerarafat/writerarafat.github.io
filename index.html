@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪶%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600&display=swap"></noscript>
 <style>
-:root{color-scheme:dark;--bg:#0a0816;--ink:#f3effd;--mute:#a7a1c4;--a:#8b6cff;--b:#ff6fa5;--c:#ffb778;--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);
+:root{color-scheme:light;--bg:#f4efe4;--ink:#29251f;--mute:#746b5f;--a:#8d6042;--b:#a77955;--c:#8d6042;--glass:rgba(95,76,55,.045);--line:#cfc4b2;--paper2:#ebe3d4;--card:#fbf8f1;
 --serif:"Tiro Bangla","Noto Serif Bengali",Georgia,serif;--ui:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--ui);overflow-x:hidden}
@@ -201,6 +201,32 @@ html,.intro{overflow-x:clip}
 #wl .work[hidden]{display:none}
 @media(max-width:520px){#wl{gap:11px}#wl .work,#wl .work.flip{padding:9px;border-radius:15px}#wl .work .cover{margin-bottom:10px;border-radius:10px;aspect-ratio:3/4}#wl .work .cover .ct{padding:12px 7px}#wl .work .cover .ct h4{font-size:clamp(16px,4.4vw,21px)}#wl .work .cover .ct .pn{font-size:11px}#wl .work .cover .au{top:8px;font-size:9px}#wl .work .meta span{font-size:10px;padding:1px 6px}#wl .work h3{font-size:clamp(16px,4vw,19px)}#wl .work .sum{font-size:12px;line-height:1.55}#wl .work blockquote{font-size:12px;line-height:1.6;max-height:4.8em}#wl .work .btn{font-size:12px;padding:7px 11px}}
 
+
+/* Warm literary theme: palette only, existing layout and interactions retained */
+body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,transparent 0 34px,rgba(95,76,55,.025) 35px);color:var(--ink);color-scheme:light}
+.aurora{display:none}
+.top{background:rgba(244,239,228,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top nav a:hover{color:var(--ink);background:var(--glass)}
+.lead,.work .sum,.work blockquote,.bt p{color:var(--mute)!important}
+.badge{background:rgba(251,248,241,.96);color:var(--ink);border-color:var(--line)}
+.novel-box,.mot{background:var(--paper2);border:1px solid var(--line);color:var(--ink)}
+#novel>p{color:var(--mute)!important}
+footer{background:var(--paper2);border-top:1px solid var(--line)}
+.soc a{color:var(--accent,var(--a));background:var(--glass)}
+.soc a:hover{color:#fff}
+#reader{background:var(--card);color:var(--ink)}
+.bar{background:rgba(244,239,228,.97);color:var(--ink);border-bottom:1px solid var(--line)}
+.page .mt{color:var(--mute)}
+.page small,.txt p.ch{color:var(--a)}
+.bar button,.nextrow button{background:var(--glass);color:var(--ink);border-color:var(--line)}
+.by{color:var(--mute)}
+::selection{background:rgba(141,96,66,.22);color:var(--ink)}
+.work-search{max-width:560px;margin:16px 0 28px;display:grid;gap:6px}
+.work-search label{color:var(--mute);font-size:14px}
+.work-search input{width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;outline-offset:3px}
+.work-search input::placeholder{color:#948777}
+#work-search-count{min-height:1.4em;margin:0;color:var(--mute);font-size:13px}
+
 </style>
 </head>
 <body>
@@ -220,6 +246,7 @@ html,.intro{overflow-x:clip}
 <section class="sec" id="works"><div class="wrap">
  <div class="sec-h rv"><h2>লেখালেখি</h2><p>ক্যাটাগরি অনুযায়ী লেখা বেছে পড়ুন।</p></div>
  <div class="filters" id="chips"></div>
+ <div class="work-search"><label for="work-search">লেখা খুঁজুন</label><input id="work-search" type="search" placeholder="শিরোনাম, শব্দ বা বাক্য লিখুন…" autocomplete="off"><p id="work-search-count" aria-live="polite"></p></div>
  <div id="wl"></div>
  <div class="novel-box rv" id="novel"><div><span class="pill">ফিচার্ড উপন্যাস</span><h2 style="margin-top:14px">অচেনা কেউ</h2></div>
   <p style="max-width:38em;color:#d4cfee;margin:0">“হাজারো মানুষের মাঝে থেকেও কেন জানি মানুষ স্বস্তি পায় না।” এই প্রশ্ন দিয়েই শুরু ‘অচেনা কেউ’। নব্বইয়ের দশকের গ্রাম মহেশপুর, পরিবারের উষ্ণতা আর কথকের প্রিয় মানুষ “চন্দ্রাণী”—লেখকের নিজের হাতে লেখা ৭৩ পৃষ্ঠার পাণ্ডুলিপি থেকে বিস্তৃত সম্পূর্ণ উপন্যাস।</p>
@@ -272,7 +299,10 @@ function cover(i,n){
 $('#wl').innerHTML=items.map((i,n)=>`<article class="work card-work rv" data-cat="${i.cat}" id="w-${i.k}">${cover(i,n)}<div><div class="meta"><span>${i.cat}${i.wip?' · চলমান':''}</span>${i.added?'<span>নতুন যুক্ত</span>':''}<span>${bn(i.words)} শব্দ</span><span>≈ ${bn(i.min)} মিনিট</span></div><h3>${i.title}</h3>${i.sum?`<p class="sum">${i.sum}</p>`:''}<blockquote>${i.ex.replace(/</g,'&lt;')}</blockquote><button class="btn" data-open="${i.k}">পড়ুন ↗</button></div></article>`).join('');
 const cats=['সব','কবিতা','ছোটগল্প','উপন্যাস','English'];
 $('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==='সব'}">${c}${c==='সব'?'':' '+bn(cnt(c))}</button>`).join('');
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.textContent.split(' ')[0];[...$('#chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.work').forEach(w=>w.hidden=!(c==='সব'||w.dataset.cat===c))};
+let activeCat='সব';
+function applyWorkFilters(){const q=$('#work-search').value.trim().toLocaleLowerCase('bn-BD');let visible=0;document.querySelectorAll('.work').forEach(w=>{const item=items.find(i=>'w-'+i.k===w.id);const text=[item?.title,item?.sum,item?.ex,...(item?.body||[])].join(' ').toLocaleLowerCase('bn-BD');const show=(activeCat==='সব'||w.dataset.cat===activeCat)&&(!q||text.includes(q));w.hidden=!show;if(show)visible++});$('#work-search-count').textContent=q?(visible?bn(visible)+'টি লেখা পাওয়া গেছে':'কোনো লেখা পাওয়া যায়নি'):''}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;activeCat=b.textContent.split(' ')[0];[...$('#chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));applyWorkFilters()};
+$('#work-search').addEventListener('input',applyWorkFilters);
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;document.querySelectorAll('.cover').forEach(c=>{if(fine)c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(700px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) scale(1.03)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')};if(fine)c.onmouseleave=()=>c.style.transform='';c.onclick=()=>open(c.dataset.k,c);c.onkeydown=e=>{if(e.key==='Enter')open(c.dataset.k,c)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b){const t=+b.dataset.n,s=performance.now();(function f(n){const p=Math.min(1,(n-s)/1400);b.textContent=bn(Math.round(t*(1-Math.pow(1-p,3))));p<1&&requestAnimationFrame(f)})(s)}io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
